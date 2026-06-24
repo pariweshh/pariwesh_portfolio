@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f1ed;
+  --foreground: #242424;
+  --color-white: #fff;
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-trobika: var(--font-trobika), sans-serif;
+  --font-tempting: var(--font-tempting), sans-serif;
+  --font-aeonik: var(--font-aeonik), sans-serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-aeonik), sans-serif;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+/* Lenis scroll styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-behavior: allow-discrete;
+  transition-property: overflow;
+  transition-duration: 1ms;
+}
+
+/* Asset rules */
+img {
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+select,
+summary {
+  cursor: pointer;
+}
+
+/* Interactive animations */
+.pill-hover {
+  isolation: isolate;
+  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pill-hover::before {
+  content: "";
+  transform-origin: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #ffe862;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+}
+
+@media (min-width: 768px) {
+  .pill-hover:hover::before {
+    transform: scaleX(1);
+  }
+  .pill-hover:hover {
+    color: #242424;
+  }
+  .pill-hover:hover svg {
+    stroke: #242424;
+  }
+  .pill-hover:hover .rolling-char .rolling-char-inner {
+    transform: translateY(-50%);
+  }
+}
+
+.rolling-char {
+  white-space: pre;
+  line-height: 1;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.rolling-char-inner {
+  flex-direction: column;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+}
+
+.rolling-char-inner > span {
+  display: block;
+}
+
+.works-cursor-hidden,
+.works-cursor-hidden * {
+  cursor: none !important;
+}
+
+.works-logo {
+  max-width: var(--logo-max-w);
+}
+
+@media (max-width: 767px) {
+  .works-logo {
+    max-width: var(--logo-max-w-mobile) !important;
+  }
+}
+
+.portrait-sequence-mask {
+  mask-image: radial-gradient(ellipse at 50% 100%, black 55%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 100%, black 55%, transparent 90%);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
 }
